@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus FAQ Router</title>
+<style>
+:root{--ink:#14231f;--soft:#51635d;--line:#cbd8d2;--bg:#f2f6f3;--card:#fff;--go:#0b6b4f;--ask:#8a5300;--stop:#b3261e;--human:#3d4f8f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:32px 20px 48px}h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+.lead{color:var(--soft);max-width:62ch;margin:0 0 24px}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+h2{font-size:18px;margin:0 0 12px}label{font-weight:600}textarea{width:100%;font:inherit;padding:12px;border:1px solid #7b8d86;border-radius:8px;margin-top:6px;min-height:84px}
+button{font:inherit;cursor:pointer;border-radius:8px;min-height:44px}#go{background:var(--go);color:#fff;border:0;padding:10px 22px;font-weight:600;margin:10px 0 16px}
+.chip{background:#fff;border:1px solid var(--line);padding:6px 12px;margin:0 6px 8px 0;text-align:left;color:var(--ink)}
+:focus-visible{outline:3px solid #f0a500;outline-offset:2px}#result{border-left:6px solid var(--line);padding:4px 0 4px 16px;margin-top:8px;min-height:130px}
+#result h3{margin:0 0 6px;font-size:22px}.answer{border-color:var(--go)!important}.clarify{border-color:var(--ask)!important}.escalate{border-color:var(--stop)!important}.human{border-color:var(--human)!important}
+.row{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:14px;margin:9px 0}.track{height:14px;background:#e6eeea;border-radius:4px;position:relative}
+.bar{height:100%;background:#9bb3a9;border-radius:4px}.bar.on{background:var(--go)}.cut{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--stop)}
+.small{font-size:14px;color:var(--soft)}table{border-collapse:collapse;width:100%}td{padding:8px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700}
+</style></head><body><main>
+<h1>Campus FAQ Router</h1>
+<p class="lead">A help desk for student STEM societies that answers when it is sure, asks when it is torn, and gets a person when it matters. It runs in this page, so your question never leaves your device.</p>
+<div class="grid"><section><h2>Ask the society</h2><label for="q">Your question</label>
+<textarea id="q" maxlength="500" placeholder="For example: can I borrow an Arduino kit?"></textarea><button id="go">Ask</button>
+<div id="chips" aria-label="Example questions"></div><div id="result" role="status" aria-live="polite"><p class="small">Your answer appears here.</p></div></section>
+<section><h2>Why it decided that</h2><div id="why"><p class="small">Ask a question to see the score for every topic.</p></div></section></div>
+<section style="margin-top:20px"><h2>Measured on questions it never trained on</h2><table id="metrics"></table>
+<p class="small">A small sample written for this project, not real student messages. Answers are example content for a fictional society.</p></section>
+</main><script src="classifier.js"></script><script>
+const $=id=>document.getElementById(id);let model;
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const examples=["Can I borrow an Arduino kit?","I use a wheelchair, can I get into the lab?","Where is the robotics room?","The battery is swelling up!","Who won the football?"];
+function show(){const q=$("q").value.trim();if(!q||!model)return;const d=decide(q,model),r=$("result");r.className=d.action;r.replaceChildren();
+if(d.action==="escalate"){r.append(el("h3","Stop and get help now"),el("p","Move away from any danger and tell the nearest staff member. In an emergency call your local emergency number (999 in the UK)."),el("p","A safety rule caught this before the classifier ran. No automatic answer is given.","small"))}
+else if(d.action==="human"){r.append(el("h3","Passing this to a person"),el("p","I am not sure enough to answer, so a committee member should. I would rather say so than guess."))}
+else if(d.action==="clarify"){r.append(el("h3","Which did you mean?"));for(const k of d.intents){const a=model.answers[k],p=el("details"),s=el("summary",a.label);p.append(s,el("p",a.text));r.append(p)}}
+else{const a=model.answers[d.intents[0]];r.append(el("h3",a.label),el("p",a.text),el("p","Follow-up goes to: "+a.owner,"small"))}
+const w=$("why");w.replaceChildren();const max=Math.max(.4,d.scores[0][1]);for(const[k,s]of d.scores){const row=el("div","","row"),t=el("div","","track"),b=el("div","","bar"+(s>=model.threshold?" on":"")),c=el("div","","cut");b.style.width=100*s/max+"%";c.style.left=100*model.threshold/max+"%";t.append(b,c);row.append(el("span",model.answers[k].label),t,el("span",s.toFixed(2)));w.append(row)}
+w.append(el("p","The red line is the confidence cut-off. Exactly one topic past it means an answer. None means a person."));if(d.evidence.length)w.append(el("p","Words that matched the top topic: "+[...new Set(d.evidence)].join(", "),"small"))}
+$("go").onclick=show;$("q").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();show()}};
+for(const x of examples){const b=el("button",x,"chip");b.onclick=()=>{$("q").value=x;show()};$("chips").append(b)}
+fetch("model.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(m=>{model=m;const x=m.metrics;for(const[a,b]of[["Top topic correct",x.top1_correct+" of "+x.test_questions],["Direct answers that were correct",x.answered_directly_correct+" of "+x.answered_directly],["Passed to a person instead of guessing",x.passed_to_human+" of "+x.test_questions],["Off-topic questions not answered",x.out_of_scope_not_answered+" of "+x.out_of_scope_total]]){const t=el("tr");t.append(el("td",a),el("td",b));$("metrics").append(t)}}).catch(()=>{$("result").textContent="The model did not load. Refresh, or contact the committee directly."});
+</script></body></html>

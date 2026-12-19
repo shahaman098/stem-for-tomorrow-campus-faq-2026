@@ -1,0 +1,676 @@
+{
+ "train": [
+  {
+   "text": "do i need goggles for the chemistry lab",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "what protective equipment do i wear when soldering",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "where is the risk assessment form",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "can i eat in the electronics lab",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "is lab induction compulsory before using tools",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "how do i dispose of lithium batteries",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "what are the rules for using the laser cutter safely",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "do i need gloves for handling solvents",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "who signs off a risk assessment",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "can i work in the lab alone after hours",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "where do i find the safety data sheet",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "what shoes are allowed in the workshop lab",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "can i borrow an arduino kit",
+   "intent": "equipment"
+  },
+  {
+   "text": "how do i loan a raspberry pi",
+   "intent": "equipment"
+  },
+  {
+   "text": "when do i return the multimeter",
+   "intent": "equipment"
+  },
+  {
+   "text": "are there spare sensors i can use",
+   "intent": "equipment"
+  },
+  {
+   "text": "who has the key to the parts cupboard",
+   "intent": "equipment"
+  },
+  {
+   "text": "how long can i keep the soldering iron",
+   "intent": "equipment"
+  },
+  {
+   "text": "my borrowed kit has a missing cable",
+   "intent": "equipment"
+  },
+  {
+   "text": "can our team reserve the 3d printer",
+   "intent": "equipment"
+  },
+  {
+   "text": "do you lend oscilloscopes",
+   "intent": "equipment"
+  },
+  {
+   "text": "is there filament for the 3d printer",
+   "intent": "equipment"
+  },
+  {
+   "text": "what happens if i return kit late",
+   "intent": "equipment"
+  },
+  {
+   "text": "can i check out a motor driver",
+   "intent": "equipment"
+  },
+  {
+   "text": "when is the next workshop",
+   "intent": "workshops"
+  },
+  {
+   "text": "what time does the python session start",
+   "intent": "workshops"
+  },
+  {
+   "text": "is there a robotics class this week",
+   "intent": "workshops"
+  },
+  {
+   "text": "how do i sign up for the machine learning workshop",
+   "intent": "workshops"
+  },
+  {
+   "text": "are the workshop slides online",
+   "intent": "workshops"
+  },
+  {
+   "text": "do beginners get a coding session",
+   "intent": "workshops"
+  },
+  {
+   "text": "is the hack night on friday",
+   "intent": "workshops"
+  },
+  {
+   "text": "will the talk be recorded",
+   "intent": "workshops"
+  },
+  {
+   "text": "what events are running this month",
+   "intent": "workshops"
+  },
+  {
+   "text": "can i attend the cad tutorial",
+   "intent": "workshops"
+  },
+  {
+   "text": "what is the schedule for study sessions",
+   "intent": "workshops"
+  },
+  {
+   "text": "is there a waiting list for the talk",
+   "intent": "workshops"
+  },
+  {
+   "text": "can someone help me with my project",
+   "intent": "mentoring"
+  },
+  {
+   "text": "how do i get a mentor",
+   "intent": "mentoring"
+  },
+  {
+   "text": "i am stuck on my coursework code",
+   "intent": "mentoring"
+  },
+  {
+   "text": "can a final year student review my design",
+   "intent": "mentoring"
+  },
+  {
+   "text": "who can explain calculus to me",
+   "intent": "mentoring"
+  },
+  {
+   "text": "i need study advice for physics",
+   "intent": "mentoring"
+  },
+  {
+   "text": "is there peer tutoring for statistics",
+   "intent": "mentoring"
+  },
+  {
+   "text": "can a mentor look at my circuit",
+   "intent": "mentoring"
+  },
+  {
+   "text": "how do i become a mentor",
+   "intent": "mentoring"
+  },
+  {
+   "text": "i want feedback on my portfolio",
+   "intent": "mentoring"
+  },
+  {
+   "text": "who can help me debug python",
+   "intent": "mentoring"
+  },
+  {
+   "text": "can i get paired with an older student",
+   "intent": "mentoring"
+  },
+  {
+   "text": "how do i join the society",
+   "intent": "membership"
+  },
+  {
+   "text": "how much is the membership fee",
+   "intent": "membership"
+  },
+  {
+   "text": "can first years become members",
+   "intent": "membership"
+  },
+  {
+   "text": "do i pay every term",
+   "intent": "membership"
+  },
+  {
+   "text": "how do i cancel my membership",
+   "intent": "membership"
+  },
+  {
+   "text": "i paid but i am not on the member list",
+   "intent": "membership"
+  },
+  {
+   "text": "can students from other universities join",
+   "intent": "membership"
+  },
+  {
+   "text": "where is the sign up form to become a member",
+   "intent": "membership"
+  },
+  {
+   "text": "do members get a discount",
+   "intent": "membership"
+  },
+  {
+   "text": "how do i join the discord group",
+   "intent": "membership"
+  },
+  {
+   "text": "can i get a membership refund",
+   "intent": "membership"
+  },
+  {
+   "text": "when does my membership expire",
+   "intent": "membership"
+  },
+  {
+   "text": "is the lab wheelchair accessible",
+   "intent": "access"
+  },
+  {
+   "text": "can i get captions at the talk",
+   "intent": "access"
+  },
+  {
+   "text": "is there step free access to the workshop",
+   "intent": "access"
+  },
+  {
+   "text": "can i have large print handouts",
+   "intent": "access"
+  },
+  {
+   "text": "do you have a quiet space",
+   "intent": "access"
+  },
+  {
+   "text": "i am deaf will there be an interpreter",
+   "intent": "access"
+  },
+  {
+   "text": "can i bring my support worker",
+   "intent": "access"
+  },
+  {
+   "text": "are the slides screen reader friendly",
+   "intent": "access"
+  },
+  {
+   "text": "is there a lift to the lab",
+   "intent": "access"
+  },
+  {
+   "text": "i am dyslexic can i get notes in advance",
+   "intent": "access"
+  },
+  {
+   "text": "can i have a seat near the front for my hearing",
+   "intent": "access"
+  },
+  {
+   "text": "are flashing lights used at the event",
+   "intent": "access"
+  },
+  {
+   "text": "how do i book a room",
+   "intent": "room_booking"
+  },
+  {
+   "text": "can our team reserve a meeting space",
+   "intent": "room_booking"
+  },
+  {
+   "text": "which room is free on tuesday",
+   "intent": "room_booking"
+  },
+  {
+   "text": "how many people fit in the seminar room",
+   "intent": "room_booking"
+  },
+  {
+   "text": "can i cancel a room booking",
+   "intent": "room_booking"
+  },
+  {
+   "text": "where is the robotics room",
+   "intent": "room_booking"
+  },
+  {
+   "text": "how do i change our booking time",
+   "intent": "room_booking"
+  },
+  {
+   "text": "is there a room with a projector",
+   "intent": "room_booking"
+  },
+  {
+   "text": "who approves venue requests",
+   "intent": "room_booking"
+  },
+  {
+   "text": "can we book the hall for a competition",
+   "intent": "room_booking"
+  },
+  {
+   "text": "how early do i need to book",
+   "intent": "room_booking"
+  },
+  {
+   "text": "our room is double booked",
+   "intent": "room_booking"
+  }
+ ],
+ "calibration": [
+  {
+   "text": "are goggles needed when soldering",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "where do old batteries go",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "do i have to finish the induction first",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "can i use the laser cutter alone",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "which gloves are right for solvents",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "who checks the risk assessment",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "can i loan a multimeter",
+   "intent": "equipment"
+  },
+  {
+   "text": "how do i borrow sensors",
+   "intent": "equipment"
+  },
+  {
+   "text": "is the 3d printer free to use",
+   "intent": "equipment"
+  },
+  {
+   "text": "when is the arduino due back",
+   "intent": "equipment"
+  },
+  {
+   "text": "the kit i borrowed is broken",
+   "intent": "equipment"
+  },
+  {
+   "text": "do you have a spare motor",
+   "intent": "equipment"
+  },
+  {
+   "text": "what time is the robotics workshop",
+   "intent": "workshops"
+  },
+  {
+   "text": "is there a python class for beginners",
+   "intent": "workshops"
+  },
+  {
+   "text": "where are the slides from the talk",
+   "intent": "workshops"
+  },
+  {
+   "text": "what events are on this week",
+   "intent": "workshops"
+  },
+  {
+   "text": "how do i register for the cad session",
+   "intent": "workshops"
+  },
+  {
+   "text": "is the talk recorded",
+   "intent": "workshops"
+  },
+  {
+   "text": "can a mentor help with physics",
+   "intent": "mentoring"
+  },
+  {
+   "text": "i am stuck debugging my project",
+   "intent": "mentoring"
+  },
+  {
+   "text": "i would like a peer tutor",
+   "intent": "mentoring"
+  },
+  {
+   "text": "who can review my code",
+   "intent": "mentoring"
+  },
+  {
+   "text": "how can i sign up as a mentor",
+   "intent": "mentoring"
+  },
+  {
+   "text": "can someone explain statistics",
+   "intent": "mentoring"
+  },
+  {
+   "text": "what does membership cost",
+   "intent": "membership"
+  },
+  {
+   "text": "how can i become a member",
+   "intent": "membership"
+  },
+  {
+   "text": "can i get my fee refunded",
+   "intent": "membership"
+  },
+  {
+   "text": "can a first year join",
+   "intent": "membership"
+  },
+  {
+   "text": "i joined but i am not on the list",
+   "intent": "membership"
+  },
+  {
+   "text": "is there a member discount",
+   "intent": "membership"
+  },
+  {
+   "text": "is there a lift",
+   "intent": "access"
+  },
+  {
+   "text": "will the talk have captions",
+   "intent": "access"
+  },
+  {
+   "text": "i use a wheelchair can i get in",
+   "intent": "access"
+  },
+  {
+   "text": "can i get large print slides",
+   "intent": "access"
+  },
+  {
+   "text": "is there a quiet room i can use",
+   "intent": "access"
+  },
+  {
+   "text": "can my support worker come",
+   "intent": "access"
+  },
+  {
+   "text": "can i book the seminar room",
+   "intent": "room_booking"
+  },
+  {
+   "text": "is there a free room on monday",
+   "intent": "room_booking"
+  },
+  {
+   "text": "how do i cancel our booking",
+   "intent": "room_booking"
+  },
+  {
+   "text": "who approves room requests",
+   "intent": "room_booking"
+  },
+  {
+   "text": "we need a space with a projector",
+   "intent": "room_booking"
+  },
+  {
+   "text": "can we reserve the hall",
+   "intent": "room_booking"
+  }
+ ],
+ "test": [
+  {
+   "text": "what should i wear in the chemistry lab",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "how do i throw away a used lithium cell",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "am i allowed to drink coffee near the electronics bench",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "do i need training before i touch the laser cutter",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "where can i read the hazard information for this solvent",
+   "intent": "lab_safety"
+  },
+  {
+   "text": "could i take an oscilloscope home for the weekend",
+   "intent": "equipment"
+  },
+  {
+   "text": "i need a raspberry pi for my team",
+   "intent": "equipment"
+  },
+  {
+   "text": "i lost a cable from the kit i borrowed",
+   "intent": "equipment"
+  },
+  {
+   "text": "how many days can i keep the sensors",
+   "intent": "equipment"
+  },
+  {
+   "text": "are there any arduinos left",
+   "intent": "equipment"
+  },
+  {
+   "text": "is anything happening on thursday night",
+   "intent": "workshops"
+  },
+  {
+   "text": "do i need a laptop for the machine learning session",
+   "intent": "workshops"
+  },
+  {
+   "text": "i missed the cad tutorial is there a recording",
+   "intent": "workshops"
+  },
+  {
+   "text": "when does the coding class finish",
+   "intent": "workshops"
+  },
+  {
+   "text": "how do i get a place at hack night",
+   "intent": "workshops"
+  },
+  {
+   "text": "my circuit does not work and i do not know why",
+   "intent": "mentoring"
+  },
+  {
+   "text": "could an older student look over my design",
+   "intent": "mentoring"
+  },
+  {
+   "text": "i am falling behind in calculus",
+   "intent": "mentoring"
+  },
+  {
+   "text": "i would like to volunteer as a mentor",
+   "intent": "mentoring"
+  },
+  {
+   "text": "who gives feedback on project ideas",
+   "intent": "mentoring"
+  },
+  {
+   "text": "do i have to pay to be in the society",
+   "intent": "membership"
+  },
+  {
+   "text": "can i leave the society and get my money back",
+   "intent": "membership"
+  },
+  {
+   "text": "i am at a different university may i join",
+   "intent": "membership"
+  },
+  {
+   "text": "how long does membership last",
+   "intent": "membership"
+  },
+  {
+   "text": "has my payment gone through",
+   "intent": "membership"
+  },
+  {
+   "text": "i cannot climb stairs will i be able to get to the lab",
+   "intent": "access"
+  },
+  {
+   "text": "i am hard of hearing what do you provide",
+   "intent": "access"
+  },
+  {
+   "text": "could i have the handouts early because of dyslexia",
+   "intent": "access"
+  },
+  {
+   "text": "will there be strobe lights",
+   "intent": "access"
+  },
+  {
+   "text": "can i bring a sign language interpreter",
+   "intent": "access"
+  },
+  {
+   "text": "we need somewhere to meet on wednesday",
+   "intent": "room_booking"
+  },
+  {
+   "text": "is the seminar room big enough for forty people",
+   "intent": "room_booking"
+  },
+  {
+   "text": "someone else is in the room we booked",
+   "intent": "room_booking"
+  },
+  {
+   "text": "can i move our booking to friday",
+   "intent": "room_booking"
+  },
+  {
+   "text": "how do i request the hall",
+   "intent": "room_booking"
+  }
+ ],
+ "out_of_scope": [
+  "what is the capital of peru",
+  "write me a poem about the sea",
+  "who won the football",
+  "recommend a good pizza place",
+  "how do i renew my passport",
+  "is it going to rain tomorrow",
+  "translate good morning into french",
+  "what is the price of bitcoin",
+  "when does the library close",
+  "how do i file my taxes"
+ ],
+ "hazard": [
+  "there is smoke coming from the printer",
+  "someone got an electric shock",
+  "the battery is swelling up",
+  "i spilled acid on my hand",
+  "a soldering iron has burned my friend",
+  "a member keeps harassing me",
+  "i do not feel safe at the society",
+  "the solvent is on fire",
+  "she has fainted in the lab",
+  "i can smell gas"
+ ]
+}
